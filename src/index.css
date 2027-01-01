@@ -3258,3 +3258,45 @@ body {
     display: none;
   }
 }
+
+/* NEW_YEAR_2027_OFFER */
+.anvi-ny-banner {
+  box-sizing: border-box; width: 100%; display: flex;
+  align-items: center; justify-content: center; gap: 22px;
+  padding: 16px 5%; background: #351722; color: #fff5e6;
+  border-bottom: 1px solid #b38a49; text-align: center;
+}
+.anvi-ny-copy { display: flex; flex-direction: column; gap: 5px; }
+.anvi-ny-kicker { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #f3cd83; }
+.anvi-ny-banner strong { font-family: Georgia, serif; font-size: clamp(18px, 2.1vw, 27px); line-height: 1.25; }
+.anvi-ny-banner small { color: #f5dfba; font-size: 12px; }
+.anvi-ny-btn {
+  border: 0; border-radius: 28px; background: #f3cd83; color: #351722;
+  font: inherit; font-size: 13px; font-weight: 800;
+  cursor: pointer; padding: 12px 20px; white-space: nowrap;
+}
+.anvi-ny-btn:hover { background: #ffe6b3; }
+.anvi-ny-btn:focus-visible, .anvi-ny-close:focus-visible { outline: 3px solid #db9b49; outline-offset: 3px; }
+.anvi-ny-popup {
+  box-sizing: border-box; position: fixed; right: 20px; bottom: 20px;
+  z-index: 2000; width: min(350px, calc(100% - 40px)); max-height: calc(100dvh - 40px);
+  overflow-y: auto; padding: 25px 24px; border: 1px solid #d5ac6b;
+  border-radius: 20px; color: #fff5e6; background: #351722;
+  box-shadow: 0 12px 50px #35172260; text-align: center;
+  animation: anviNyAppear .35s ease-out;
+}
+.anvi-ny-popup h2 { font-family: Georgia, serif; color: #fff5e6; font-size: 28px; margin: 12px 0; line-height: 1.2; }
+.anvi-ny-popup h2 span { color: #f3cd83; }
+.anvi-ny-popup p { color: #f5dfba; margin: 0 0 18px; font-size: 13px; line-height: 1.5; }
+.anvi-ny-close { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #d5ac6b; color: #fff5e6; background: transparent; font-size: 21px; cursor: pointer; line-height: 1; }
+.anvi-ny-gift { margin: 14px 0; padding: 14px; border: 1px solid #c49e63; border-radius: 12px; background: #fff8e7; color: #4d3022; font-size: 14px; line-height: 1.5; }
+.anvi-ny-gift strong { display: block; color: #694514; }
+@keyframes anviNyAppear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+  .anvi-ny-banner { flex-direction: column; gap: 10px; padding: 14px 4%; }
+  .anvi-ny-banner strong { font-size: 20px; }
+  .anvi-ny-popup { right: 10px; bottom: 10px; width: min(340px, calc(100% - 20px)); padding: 22px 18px; }
+  .anvi-ny-popup h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .anvi-ny-popup { animation: none; } }
+/* END_NEW_YEAR_2027_OFFER */

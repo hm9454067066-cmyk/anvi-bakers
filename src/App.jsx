@@ -48,7 +48,16 @@ import sprite from "./assets/products/sprite.jpg";
 import thumbsUp from "./assets/products/thumbs-up.jpg";
 import maaza from "./assets/products/maaza.jpg";
 
+// NEW_YEAR_2027_OFFER
+const NEW_YEAR_OFFER_ENABLED = true;
+const qualifiesForNewYearOffer = (item, weight, qty) =>
+  NEW_YEAR_OFFER_ENABLED && Boolean(item?.pricePerKg) &&
+  Number.isFinite(Number(weight)) && Number(weight) > 0 &&
+  Number.isInteger(Number(qty)) && Number(qty) > 0 &&
+  Number(weight) * Number(qty) >= 2;
+
 function App() {
+  const [newYearOfferOpen, setNewYearOfferOpen] = useState(NEW_YEAR_OFFER_ENABLED);
   const whatsappNumber = "919198299898";
 
   const today = new Date().toISOString().split("T")[0];
@@ -662,6 +671,10 @@ function App() {
     // WHATSAPP MESSAGE
     // -----------------------------
 
+    const newYearGiftText = qualifiesForNewYearOffer(selectedItem, weight, qty)
+      ? "\nNEW YEAR OFFER:\n1 Mawa Cake FREE (worth Rs. 600)\nGift price: Rs. 0\n"
+      : "";
+
     const message = `Hello Anvi Bakers,
 
 I want to place an order.
@@ -687,6 +700,7 @@ ${qty}
 
 SUBTOTAL:
 ${formatPrice(totalAmount)}
+${newYearGiftText}
 
 DELIVERY CHARGE:
 ${deliveryChargeText}
@@ -898,6 +912,26 @@ Anvi Bakers`;
 
 {/* ================= MAIN ================= */}
       <main>
+        {NEW_YEAR_OFFER_ENABLED && (
+          <section className="anvi-ny-banner" aria-label="New Year 2027 special offer">
+            <div className="anvi-ny-copy">
+              <span className="anvi-ny-kicker">NEW YEAR SPECIAL 2027</span>
+              <strong>Buy 2 kg Cake &amp; Get a Mawa Cake FREE!</strong>
+              <small>Worth ₹600 • On cake orders of 2 kg or more • One gift per order</small>
+            </div>
+            <button type="button" className="anvi-ny-btn" onClick={() => { setNewYearOfferOpen(false); scrollToSection("cakes"); }}>Shop Cakes</button>
+          </section>
+        )}
+
+        {NEW_YEAR_OFFER_ENABLED && newYearOfferOpen && (
+          <aside className="anvi-ny-popup" aria-label="New Year special offer">
+            <button type="button" className="anvi-ny-close" aria-label="Close offer" onClick={() => setNewYearOfferOpen(false)}>×</button>
+            <span className="anvi-ny-kicker">HAPPY NEW YEAR 2027</span>
+            <h2>Buy 2 kg Cake<br /><span>Get Mawa Cake FREE</span></h2>
+            <p>Enjoy a free Mawa Cake worth ₹600 on a cake order of 2 kg or more. One gift per order.</p>
+            <button type="button" className="anvi-ny-btn" onClick={() => { setNewYearOfferOpen(false); scrollToSection("cakes"); }}>Explore Cakes</button>
+          </aside>
+        )}
 
         {/* ================= HERO ================= */}
 
@@ -2316,6 +2350,13 @@ Anvi Bakers`;
                 </strong>
 
               </div>
+
+              {qualifiesForNewYearOffer(selectedItem, selectedWeight, quantity) && (
+                <div className="anvi-ny-gift" role="status">
+                  <strong>New Year Offer Applied!</strong>
+                  1 Mawa Cake worth ₹600 — FREE (₹0). Your gift will be included in the WhatsApp order.
+                </div>
+              )}
 
               {/* DELIVERY CHARGE */}
 
