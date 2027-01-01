@@ -3453,3 +3453,10 @@ body {
   .anvi-motion-enter,.hero-content .tagline,.hero-content h1,.hero-content .description,.hero-buttons,.hero .features > div,.hero-image-frame,.hero-badge,.anvi-ny-gift,.order-success,.anvi-filter[aria-pressed="true"],.anvi-offer-poster::after { animation:none!important; }
 }
 /* END_ANVI_FULL_MOTION_2027 */
+
+/* Search-friendly menu navigation, scoped to the existing footer. */
+.anvi-seo-menu-links { max-width: var(--max-width, 1280px); margin: 0 auto 24px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.17); }
+.anvi-seo-menu-links strong { display: block; color: #fff; font-size: 14px; margin-bottom: 12px; }
+.anvi-seo-menu-links > div { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.anvi-seo-menu-links a { color: #f4dcda; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.anvi-seo-menu-links a:hover { color: #fff; }

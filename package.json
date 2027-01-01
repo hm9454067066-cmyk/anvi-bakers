@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/seo-entry.jsx --outDir .seo-build && node scripts/export-catalogue.mjs && node scripts/build-seo.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:assistant": "node --test tests/assistant.test.mjs",
+    "deploy:cloudflare": "npm run build && npx wrangler deploy",
+    "deploy:ai-only": "npx wrangler deploy --config wrangler.backend.jsonc",
+    "test:seo": "node --test tests/seo.test.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",
@@ -22,6 +26,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
-    "vite": "^8.2.0"
+    "vite": "^8.2.0",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }

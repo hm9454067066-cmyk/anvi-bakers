@@ -1,60 +1,27 @@
 import { useEffect, useMemo, useState } from "react";
 import "./index.css";
+import BusinessAssistant from "./anvi-ai/BusinessAssistant.jsx";
+import { BUSINESS, CATALOGUE } from "./anvi-ai/business.mjs";
+import { SEO_PAGES } from "./seo-data.mjs";
 
 import heroImage from "./assets/images.png";
 
 import chocolateTruffle from "./assets/products/chocolate-truffle.jpg";
-import redVelvet from "./assets/products/red-velvet.jpg";
-import blackForest from "./assets/products/black-forest.jpg";
-import butterscotch from "./assets/products/butterscotch.jpg";
-import strawberry from "./assets/products/strawberry.jpg";
-import pineapple from "./assets/products/pineapple.jpg";
-import vanilla from "./assets/products/vanilla.jpg";
-import freshFruit from "./assets/products/fresh-fruit.jpg";
-import fondantCake from "./assets/products/fondant-cake.jpg";
-import blueberryCake from "./assets/products/blueberry-cake.jpg";
-import chocolateCake from "./assets/products/chocolate-cake.jpg";
-import whiteForestCake from "./assets/products/white-forest-cake.jpg";
 
-import nankhatai from "./assets/products/nankhatai.jpg";
-import chocoChips from "./assets/products/choco-chips.jpg";
-import coconutCookies from "./assets/products/coconut.jpg";
 
-import truffleJar from "./assets/products/truffle-jar.jpg";
-import redVelvetJar from "./assets/products/red-velvet-jar.jpg";
-import vanillaJar from "./assets/products/vanilla-jar.jpg";
-import chocolateJar from "./assets/products/chocolate-jar.jpg";
 
-import chocolatePastry from "./assets/products/chocolate-pastry.jpg";
-import blackForestPastry from "./assets/products/black-forest-pastry.jpg";
-import pineapplePastry from "./assets/products/pineapple-pastry.jpg";
-import strawberryPastry from "./assets/products/strawberry-pastry.jpg";
-import butterscotchPastry from "./assets/products/butterscotch-pastry.jpg";
-import chocolateTrufflePastry from "./assets/products/chocolate-truffle-pastry.jpg";
-import brownie from "./assets/products/brownie.jpg";
 
-import chocolateCreamRoll from "./assets/products/chocolate-cream-roll.jpg";
-import strawberryCreamRoll from "./assets/products/strawberry-cream-roll.jpg";
-import vanillaCreamRoll from "./assets/products/vanilla-cream-roll.jpg";
-import pineappleCreamRoll from "./assets/products/pineapple-cream-roll.jpg";
 
-import potatoPatties from "./assets/products/potato-patties.jpg";
-import paneerPatties from "./assets/products/paneer-patties.jpg";
 
-import vanillaMuffin from "./assets/products/vanilla-muffin.jpg";
-import chocolateMuffin from "./assets/products/chocolate-muffin.jpg";
 
-import sprite from "./assets/products/sprite.jpg";
-import thumbsUp from "./assets/products/thumbs-up.jpg";
-import maaza from "./assets/products/maaza.jpg";
 
 // NEW_YEAR_2027_OFFER
-const NEW_YEAR_OFFER_ENABLED = true;
+const NEW_YEAR_OFFER_ENABLED = BUSINESS.offer.enabled;
 const qualifiesForNewYearOffer = (item, weight, qty) =>
   NEW_YEAR_OFFER_ENABLED && Boolean(item?.pricePerKg) &&
   Number.isFinite(Number(weight)) && Number(weight) > 0 &&
   Number.isInteger(Number(qty)) && Number(qty) > 0 &&
-  Number(weight) * Number(qty) >= 2;
+  Number(weight) * Number(qty) >= BUSINESS.offer.minimumKg;
 
 
 const ANVI_COLLECTION_IDS = ["cakes", "pastries", "cream-rolls", "patties", "muffins", "cookies", "cold-drinks"];
@@ -134,7 +101,7 @@ function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const whatsappNumber = "919198299898";
+  const whatsappNumber = BUSINESS.whatsapp;
 
   const today = new Date().toISOString().split("T")[0];
 
@@ -148,248 +115,15 @@ function App() {
   const [orderSuccess, setOrderSuccess] = useState(false);
   const [imageErrors, setImageErrors] = useState({});
 
-  const cakes = [
-    {
-      name: "Chocolate Truffle Cake",
-      category: "Chocolate Cakes",
-      pricePerKg: 900,
-      image: chocolateTruffle,
-    },
-    {
-      name: "Red Velvet Cake",
-      category: "Premium Cakes",
-      pricePerKg: 900,
-      image: redVelvet,
-    },
-    {
-      name: "Black Forest Cake",
-      category: "Classic Cakes",
-      pricePerKg: 600,
-      image: blackForest,
-    },
-    {
-      name: "Butterscotch Cake",
-      category: "Cream Cakes",
-      pricePerKg: 560,
-      image: butterscotch,
-    },
-    {
-      name: "Strawberry Cake",
-      category: "Fresh Cream Cakes",
-      pricePerKg: 560,
-      image: strawberry,
-    },
-    {
-      name: "Pineapple Cake",
-      category: "Fresh Cream Cakes",
-      pricePerKg: 560,
-      image: pineapple,
-    },
-    {
-      name: "Vanilla Cake",
-      category: "Classic Cakes",
-      pricePerKg: 540,
-      image: vanilla,
-    },
-    {
-      name: "Fresh Fruit Cake",
-      category: "Premium Cakes",
-      pricePerKg: 760,
-      image: freshFruit,
-    },
-    {
-      name: "Fondant Cake",
-      category: "Premium Cakes",
-      pricePerKg: 1000,
-      image: fondantCake,
-    },
-    {
-      name: "Blueberry Cake",
-      category: "Premium Cakes",
-      pricePerKg: 600,
-      image: blueberryCake,
-    },
-    {
-      name: "Chocolate Cake",
-      category: "Chocolate Cakes",
-      pricePerKg: 400,
-      image: chocolateCake,
-    },
-    {
-      name: "White Forest Cake",
-      category: "Classic Cakes",
-      pricePerKg: 560,
-      image: whiteForestCake,
-    },
-  ];
-
-  const pastries = [
-    {
-      name: "Truffle Jar",
-      category: "Jar Desserts",
-      price: 80,
-      image: truffleJar,
-    },
-    {
-      name: "Red Velvet Jar",
-      category: "Jar Desserts",
-      price: 60,
-      image: redVelvetJar,
-    },
-    {
-      name: "Vanilla Jar",
-      category: "Jar Desserts",
-      price: 50,
-      image: vanillaJar,
-    },
-    {
-      name: "Chocolate Jar",
-      category: "Jar Desserts",
-      price: 60,
-      image: chocolateJar,
-    },
-    {
-      name: "Chocolate Pastry",
-      category: "Pastries",
-      price: 35,
-      image: chocolatePastry,
-    },
-    {
-      name: "Black Forest Pastry",
-      category: "Pastries",
-      price: 35,
-      image: blackForestPastry,
-    },
-    {
-      name: "Pineapple Pastry",
-      category: "Pastries",
-      price: 35,
-      image: pineapplePastry,
-    },
-    {
-      name: "Strawberry Pastry",
-      category: "Pastries",
-      price: 35,
-      image: strawberryPastry,
-    },
-    {
-      name: "Butterscotch Pastry",
-      category: "Pastries",
-      price: 35,
-      image: butterscotchPastry,
-    },
-    {
-      name: "Chocolate Truffle Pastry",
-      category: "Premium Pastries",
-      price: 70,
-      image: chocolateTrufflePastry,
-    },
-    {
-      name: "Brownie",
-      category: "Brownies",
-      price: 30,
-      image: brownie,
-    },
-  ];
-
-  const cookies = [
-    {
-      name: "Nankhatai",
-      category: "Indian Special",
-      price: 70,
-      image: nankhatai,
-    },
-    {
-      name: "Choco Chips",
-      category: "Chocolate",
-      price: 80,
-      image: chocoChips,
-    },
-    {
-      name: "Coconut Cookies",
-      category: "Classic",
-      price: 70,
-      image: coconutCookies,
-    },
-  ];
-
-  const creamRolls = [
-    {
-      name: "Chocolate Cream Roll",
-      category: "Cream Rolls",
-      price: 30,
-      image: chocolateCreamRoll,
-    },
-    {
-      name: "Strawberry Cream Roll",
-      category: "Cream Rolls",
-      price: 30,
-      image: strawberryCreamRoll,
-    },
-    {
-      name: "Vanilla Cream Roll",
-      category: "Cream Rolls",
-      price: 30,
-      image: vanillaCreamRoll,
-    },
-    {
-      name: "Pineapple Cream Roll",
-      category: "Cream Rolls",
-      price: 30,
-      image: pineappleCreamRoll,
-    },
-  ];
-
-  const patties = [
-    {
-      name: "Potato Patties",
-      category: "Patties",
-      price: 25,
-      image: potatoPatties,
-    },
-    {
-      name: "Paneer Patties",
-      category: "Patties",
-      price: 30,
-      image: paneerPatties,
-    },
-  ];
-
-  const muffins = [
-    {
-      name: "Vanilla Muffin",
-      category: "Muffins",
-      price: 15,
-      image: vanillaMuffin,
-    },
-    {
-      name: "Chocolate Muffin",
-      category: "Muffins",
-      price: 15,
-      image: chocolateMuffin,
-    },
-  ];
-
-  const coldDrinks = [
-    {
-      name: "Sprite",
-      category: "Cold Drinks",
-      price: 110,
-      image: sprite,
-    },
-    {
-      name: "Thumbs Up",
-      category: "Cold Drinks",
-      price: 110,
-      image: thumbsUp,
-    },
-    {
-      name: "Maaza",
-      category: "Cold Drinks",
-      price: 110,
-      image: maaza,
-    },
-  ];
+  const productAssets = import.meta.glob("./assets/products/*", { eager: true, query: "?url", import: "default" });
+  const productsWithImages = CATALOGUE.map(item => ({ ...item, image: productAssets["./assets/products/" + item.imageFile] }));
+  const cakes = productsWithImages.filter(item => item.group === "cakes");
+  const pastries = productsWithImages.filter(item => item.group === "pastries");
+  const creamRolls = productsWithImages.filter(item => item.group === "cream-rolls");
+  const patties = productsWithImages.filter(item => item.group === "patties");
+  const muffins = productsWithImages.filter(item => item.group === "muffins");
+  const cookies = productsWithImages.filter(item => item.group === "cookies");
+  const coldDrinks = productsWithImages.filter(item => item.group === "cold-drinks");
 
   const allProducts = useMemo(
     () => [
@@ -403,6 +137,19 @@ function App() {
     ],
     []
   );
+  // Search visitors can select the real menu item and land directly in the order form.
+  useEffect(() => {
+    const productId = new URLSearchParams(window.location.search).get("product");
+    if (!productId) return;
+    const item = allProducts.find((product) => product.id === productId);
+    if (!item) return;
+    setSelectedItem(item);
+    const timer = window.setTimeout(() => {
+      document.getElementById("order-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [allProducts]);
+
   const catalogueGroups = [
     { id: "cakes", label: "Cakes", items: cakes, unit: "500g" },
     { id: "pastries", label: "Pastries & Jars", items: pastries, unit: "piece" },
@@ -509,6 +256,27 @@ function App() {
     setOrderSuccess(false);
 
     setTimeout(() => {
+      scrollToSection("order-form");
+    }, 100);
+  };
+
+  const fillOrderFromAssistant = (item, draft = {}) => {
+    if (!item) return;
+    const weight = item.pricePerKg && BUSINESS.weights.includes(Number(draft.weight)) ? String(draft.weight) : "";
+    const quantity = BUSINESS.quantities.includes(Number(draft.quantity)) ? String(draft.quantity) : "";
+    setSelectedItem(item);
+    setSelectedWeight(weight);
+    setQuantity(quantity);
+    setSelectedPrice(calculatePrice(item, weight, quantity));
+    setOrderSuccess(false);
+    window.setTimeout(() => {
+      const form = document.getElementById("order-form");
+      if (form) {
+        for (const key of ["name", "phone", "date", "deliveryTime", "house", "street", "city", "pincode", "landmark", "requirements"]) {
+          const field = form.elements.namedItem(key);
+          if (field && draft[key]) field.value = draft[key];
+        }
+      }
       scrollToSection("order-form");
     }, 100);
   };
@@ -751,7 +519,7 @@ function App() {
     // -----------------------------
 
     const newYearGiftText = qualifiesForNewYearOffer(selectedItem, weight, qty)
-      ? "\nNEW YEAR OFFER:\n1 Mawa Cake FREE (worth Rs. 600)\nGift price: Rs. 0\n"
+      ? "\nNEW YEAR OFFER:\n1 "+BUSINESS.offer.gift+" FREE (worth Rs. "+BUSINESS.offer.value+")\nGift price: Rs. 0\n"
       : "";
 
     const message = `Hello Anvi Bakers,
@@ -1006,12 +774,7 @@ Anvi Bakers`;
             </h1>
 
             <p className="description">
-              Delicious cakes, fresh
-              pastries, cream rolls and
-              crunchy cookies made
-              specially for birthdays,
-              anniversaries and every
-              special moment.
+              Visit Anvi Bakers in Khanpur Masodha, Ayodhya for birthday and customised cakes, pastries, cream rolls and crunchy cookies. Explore real menu prices and request your order on WhatsApp.
             </p>
 
             <div className="hero-buttons">
@@ -1099,14 +862,14 @@ Anvi Bakers`;
             <div className="anvi-offer-poster">
               <div className="anvi-poster-content">
                 <span className="anvi-poster-year">ANVI BAKERS · NEW YEAR 2027</span>
-                <h3>Buy 2 kg Cake.<span>Get Mawa Cake FREE!</span></h3>
-                <strong className="anvi-poster-worth">Complimentary Mawa Cake worth ₹600</strong>
-                <p className="anvi-poster-terms">On cake orders of 2 kg or more. One free Mawa Cake per order.</p>
+                <h3>Buy {BUSINESS.offer.minimumKg} kg Cake.<span>Get {BUSINESS.offer.gift} FREE!</span></h3>
+                <strong className="anvi-poster-worth">Complimentary {BUSINESS.offer.gift} worth ₹{BUSINESS.offer.value}</strong>
+                <p className="anvi-poster-terms">On cake orders of {BUSINESS.offer.minimumKg} kg or more. One free {BUSINESS.offer.gift} per order.</p>
                 <button className="anvi-poster-cta" type="button" onClick={() => scrollToSection("cakes")}>Shop Cakes →</button>
               </div>
               <div className="anvi-poster-photo">
                 <img src={chocolateTruffle} alt="Anvi Bakers celebration cake" loading="lazy" />
-                <div className="anvi-poster-gift"><span>GIFT</span><strong>FREE</strong><span>₹600 VALUE</span></div>
+                <div className="anvi-poster-gift"><span>GIFT</span><strong>FREE</strong><span>₹{BUSINESS.offer.value} VALUE</span></div>
               </div>
             </div>
           </section>
@@ -1284,7 +1047,7 @@ Anvi Bakers`;
                 </strong>
 
                 <span>
-                  +91 9198299898
+                  {BUSINESS.phoneDisplay}
                 </span>
               </div>
 
@@ -1294,7 +1057,7 @@ Anvi Bakers`;
                 </strong>
 
                <span>
-  Khanpur Masodha, Jyoti Sadan, Ayodhya, Uttar Pradesh
+  {BUSINESS.address}
 </span>
               </div>
 
@@ -1304,7 +1067,7 @@ Anvi Bakers`;
                 </strong>
 
                 <span>
-                  10:00 AM - 9:00 PM
+                  {BUSINESS.hours}
                 </span>
               </div>
 
@@ -1521,32 +1284,8 @@ Anvi Bakers`;
                     <option value="">
                       Select Weight
                     </option>
-
-                    <option value="0.5">
-                      0.5 Kg
-                    </option>
-
-                    <option value="1">
-                      1 Kg
-                    </option>
-
-                    <option value="2">
-                      2 Kg
-                    </option>
-
-                    <option value="3">
-                      3 Kg
-                    </option>
-
-                    <option value="4">
-                      4 Kg
-                    </option>
-
-                    <option value="5">
-                      5 Kg
-                    </option>
-
-                  </select>
+                  {BUSINESS.weights.map(option => <option key={option} value={option}>{option + " Kg"}</option>)}
+                </select>
 
                 </div>
               )}
@@ -1576,40 +1315,8 @@ Anvi Bakers`;
                     <option value="">
                       Select Quantity
                     </option>
-
-                    <option value="1">
-                      1
-                    </option>
-
-                    <option value="2">
-                      2
-                    </option>
-
-                    <option value="3">
-                      3
-                    </option>
-
-                    <option value="4">
-                      4
-                    </option>
-
-                    <option value="5">
-                      5
-                    </option>
-
-                    <option value="6">
-                      6
-                    </option>
-
-                    <option value="10">
-                      10
-                    </option>
-
-                    <option value="20">
-                      20
-                    </option>
-
-                  </select>
+                  {BUSINESS.quantities.map(option => <option key={option} value={option}>{option}</option>)}
+                </select>
 
                 </div>
 
@@ -1648,51 +1355,7 @@ Anvi Bakers`;
                   <option value="">
                     Select Delivery Time
                   </option>
-
-                  <option value="10:00 AM - 11:00 AM">
-                    10:00 AM - 11:00 AM
-                  </option>
-
-                  <option value="11:00 AM - 12:00 PM">
-                    11:00 AM - 12:00 PM
-                  </option>
-
-                  <option value="12:00 PM - 1:00 PM">
-                    12:00 PM - 1:00 PM
-                  </option>
-
-                  <option value="1:00 PM - 2:00 PM">
-                    1:00 PM - 2:00 PM
-                  </option>
-
-                  <option value="2:00 PM - 3:00 PM">
-                    2:00 PM - 3:00 PM
-                  </option>
-
-                  <option value="3:00 PM - 4:00 PM">
-                    3:00 PM - 4:00 PM
-                  </option>
-
-                  <option value="4:00 PM - 5:00 PM">
-                    4:00 PM - 5:00 PM
-                  </option>
-
-                  <option value="5:00 PM - 6:00 PM">
-                    5:00 PM - 6:00 PM
-                  </option>
-
-                  <option value="6:00 PM - 7:00 PM">
-                    6:00 PM - 7:00 PM
-                  </option>
-
-                  <option value="7:00 PM - 8:00 PM">
-                    7:00 PM - 8:00 PM
-                  </option>
-
-                  <option value="8:00 PM - 9:00 PM">
-                    8:00 PM - 9:00 PM
-                  </option>
-
+                  {BUSINESS.deliveryTimes.map(option => <option key={option} value={option}>{option}</option>)}
                 </select>
 
               </div>
@@ -1817,7 +1480,7 @@ Anvi Bakers`;
               {qualifiesForNewYearOffer(selectedItem, selectedWeight, quantity) && (
                 <div className="anvi-ny-gift" role="status">
                   <strong>New Year Offer Applied!</strong>
-                  1 Mawa Cake worth ₹600 — FREE (₹0). Your gift will be included in the WhatsApp order.
+                  1 {BUSINESS.offer.gift} worth ₹{BUSINESS.offer.value} — FREE (₹0). Your gift will be included in the WhatsApp order.
                 </div>
               )}
 
@@ -2033,20 +1696,26 @@ Anvi Bakers`;
             </h4>
 
             <p>
-              +91 9198299898
+              <a href={`tel:+${BUSINESS.whatsapp}`}>{BUSINESS.phoneDisplay}</a>
             </p>
 
             <p>
-              Khanpur Masodha, Jyoti Sadan, Ayodhya, Uttar Pradesh
+              {BUSINESS.address}
             </p>
+            <a href="https://maps.app.goo.gl/MoMVDRG4NRkCXJKy9?g_st=aw" target="_blank" rel="noopener noreferrer">Get directions</a>
 
             <p>
-              10:00 AM - 9:00 PM
+              {BUSINESS.hours}
             </p>
 
           </div>
 
         </div>
+
+        <nav className="anvi-seo-menu-links" aria-label="Bakery menu pages">
+          <strong>Explore the bakery menu</strong>
+          <div>{SEO_PAGES.map(page => <a key={page.id} href={`/menu/${page.id}/`}>{page.label}</a>)}</div>
+        </nav>
 
         <div className="footer-bottom">
 
@@ -2062,6 +1731,7 @@ Anvi Bakers`;
         </div>
 
       </footer>
+      <BusinessAssistant business={BUSINESS} products={allProducts} onUseForm={fillOrderFromAssistant} />
 
     </div>
   );

@@ -1,0 +1,40 @@
+{
+  "name": "anvi-bakers-assistant",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/anvi-ai/*"
+    ]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "AI_PER_IP",
+      "namespace_id": "910041",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    },
+    {
+      "name": "AI_GLOBAL",
+      "namespace_id": "910042",
+      "simple": {
+        "limit": 45,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://anvibakers.com,https://www.anvibakers.com"
+  },
+  "observability": {
+    "enabled": false
+  }
+}

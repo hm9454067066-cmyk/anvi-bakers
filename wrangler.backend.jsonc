@@ -1,0 +1,15 @@
+{
+  "name": "anvi-bakers-ai-backend",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-31",
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {"name":"AI_PER_IP","namespace_id":"910043","simple":{"limit":8,"period":60}},
+    {"name":"AI_GLOBAL","namespace_id":"910044","simple":{"limit":45,"period":60}}
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://anvibakers.com,https://www.anvibakers.com",
+    "CATALOGUE_URL": "https://anvibakers.com/anvi-ai-catalogue.json"
+  },
+  "observability": { "enabled": false }
+}

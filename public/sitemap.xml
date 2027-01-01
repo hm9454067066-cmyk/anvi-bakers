@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://anvibakers.com/</loc>
-  </url>
+  <url><loc>https://anvibakers.com/</loc></url>
+  <url><loc>https://anvibakers.com/menu/cakes/</loc></url>
+  <url><loc>https://anvibakers.com/menu/pastries/</loc></url>
+  <url><loc>https://anvibakers.com/menu/cream-rolls/</loc></url>
+  <url><loc>https://anvibakers.com/menu/patties/</loc></url>
+  <url><loc>https://anvibakers.com/menu/muffins/</loc></url>
+  <url><loc>https://anvibakers.com/menu/cookies/</loc></url>
+  <url><loc>https://anvibakers.com/menu/cold-drinks/</loc></url>
 </urlset>

@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local assistant configuration and Cloudflare state
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler
+
+# Temporary SEO server bundle
+.seo-build/
