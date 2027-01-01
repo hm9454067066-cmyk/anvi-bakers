@@ -509,7 +509,7 @@ function App() {
     setOrderSuccess(false);
 
     setTimeout(() => {
-      scrollToSection("contact");
+      scrollToSection("order-form");
     }, 100);
   };
 
@@ -1311,7 +1311,7 @@ Anvi Bakers`;
             </div>
 
             <form
-              className="order-form"
+              id="order-form" className="order-form"
               onSubmit={handleOrder}
             >
 
