@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./index.css";
 
 import heroImage from "./assets/images.png";
@@ -56,8 +56,26 @@ const qualifiesForNewYearOffer = (item, weight, qty) =>
   Number.isInteger(Number(qty)) && Number(qty) > 0 &&
   Number(weight) * Number(qty) >= 2;
 
+
+const ANVI_COLLECTION_IDS = ["cakes", "pastries", "cream-rolls", "patties", "muffins", "cookies", "cold-drinks"];
+const readAnviCollection = () => {
+  const id = typeof window === "undefined" ? "" : window.location.hash.slice(1);
+  return ANVI_COLLECTION_IDS.includes(id) ? id : "all";
+};
+
 function App() {
-  const [newYearOfferOpen, setNewYearOfferOpen] = useState(NEW_YEAR_OFFER_ENABLED);
+  const [activeCollection, setActiveCollection] = useState(readAnviCollection);
+
+  useEffect(() => {
+    const onHash = () => {
+      const id = window.location.hash.slice(1);
+      if (id === "catalogue" || ANVI_COLLECTION_IDS.includes(id)) setActiveCollection(readAnviCollection());
+    };
+    window.addEventListener("hashchange", onHash);
+    onHash();
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
   const whatsappNumber = "919198299898";
 
   const today = new Date().toISOString().split("T")[0];
@@ -327,6 +345,24 @@ function App() {
     ],
     []
   );
+  const catalogueGroups = [
+    { id: "cakes", label: "Cakes", items: cakes, unit: "500g" },
+    { id: "pastries", label: "Pastries & Jars", items: pastries, unit: "piece" },
+    { id: "cream-rolls", label: "Cream Rolls", items: creamRolls, unit: "piece" },
+    { id: "patties", label: "Patties", items: patties, unit: "piece" },
+    { id: "muffins", label: "Muffins", items: muffins, unit: "piece" },
+    { id: "cookies", label: "Cookies", items: cookies, unit: "250g" },
+    { id: "cold-drinks", label: "Cold Drinks", items: coldDrinks, unit: "2 litre" },
+  ];
+  const visibleCatalogue = catalogueGroups
+    .filter((group) => activeCollection === "all" || group.id === activeCollection)
+    .flatMap((group) => group.items.map((item) => ({ item, group })));
+
+  const chooseCollection = (id) => {
+    setActiveCollection(id);
+    const hash = id === "all" ? "#catalogue" : "#" + id;
+    window.history.replaceState(window.history.state, "", hash);
+  };
 
   const formatPrice = (amount) => {
     const number = Number(amount);
@@ -342,6 +378,13 @@ function App() {
 
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
+
+    if (ANVI_COLLECTION_IDS.includes(id) || id === "catalogue") {
+      chooseCollection(id === "catalogue" ? "all" : id);
+      document.getElementById("catalogue")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
 
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
@@ -398,29 +441,7 @@ function App() {
     }));
   };
 
-  const ProductImage = ({ item, index }) => {
-    const key = `${item.name}-${index}`;
 
-    return (
-      <div className="product-image">
-        {!imageErrors[key] ? (
-          <img
-            src={item.image}
-            alt={`${item.name} from Anvi Bakers bakery in Ayodhya`}
-            loading="lazy"
-            onError={() => handleImageError(key)}
-          />
-        ) : (
-          <div className="image-fallback">
-            <strong>{item.name}</strong>
-            <span>Anvi Bakers</span>
-          </div>
-        )}
-
-        <span className="fresh-badge">Fresh</span>
-      </div>
-    );
-  };
 
   const selectProduct = (item) => {
     setSelectedItem(item);
@@ -776,13 +797,13 @@ Anvi Bakers`;
     <nav className="nav-links">
 
       <a href="#home">Home</a>
-      <a href="#cakes">Cakes</a>
-      <a href="#pastries">Pastries</a>
-      <a href="#cream-rolls">Cream Rolls</a>
-      <a href="#patties">Patties</a>
-      <a href="#muffins">Muffins</a>
-      <a href="#cookies">Cookies</a>
-      <a href="#cold-drinks">Cold Drinks</a>
+      <a href="#cakes" onClick={(event) => { event.preventDefault(); scrollToSection("cakes"); }}>Cakes</a>
+      <a href="#pastries" onClick={(event) => { event.preventDefault(); scrollToSection("pastries"); }}>Pastries</a>
+      <a href="#cream-rolls" onClick={(event) => { event.preventDefault(); scrollToSection("cream-rolls"); }}>Cream Rolls</a>
+      <a href="#patties" onClick={(event) => { event.preventDefault(); scrollToSection("patties"); }}>Patties</a>
+      <a href="#muffins" onClick={(event) => { event.preventDefault(); scrollToSection("muffins"); }}>Muffins</a>
+      <a href="#cookies" onClick={(event) => { event.preventDefault(); scrollToSection("cookies"); }}>Cookies</a>
+      <a href="#cold-drinks" onClick={(event) => { event.preventDefault(); scrollToSection("cold-drinks"); }}>Cold Drinks</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
 
@@ -833,50 +854,43 @@ Anvi Bakers`;
     </a>
 
     <a
-      href="#cakes"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#cakes" onClick={(event) => { event.preventDefault(); scrollToSection("cakes"); }}
     >
       Cakes
     </a>
 
     <a
-      href="#pastries"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#pastries" onClick={(event) => { event.preventDefault(); scrollToSection("pastries"); }}
     >
       Pastries
     </a>
 
     <a
-      href="#cream-rolls"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#cream-rolls" onClick={(event) => { event.preventDefault(); scrollToSection("cream-rolls"); }}
     >
       Cream Rolls
     </a>
 
     <a
-      href="#patties"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#patties" onClick={(event) => { event.preventDefault(); scrollToSection("patties"); }}
     >
       Patties
     </a>
 
     <a
-      href="#muffins"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#muffins" onClick={(event) => { event.preventDefault(); scrollToSection("muffins"); }}
     >
       Muffins
     </a>
 
     <a
-      href="#cookies"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#cookies" onClick={(event) => { event.preventDefault(); scrollToSection("cookies"); }}
     >
       Cookies
     </a>
 
     <a
-      href="#cold-drinks"
-      onClick={() => setMobileMenuOpen(false)}
+      href="#cold-drinks" onClick={(event) => { event.preventDefault(); scrollToSection("cold-drinks"); }}
     >
       Cold Drinks
     </a>
@@ -912,27 +926,6 @@ Anvi Bakers`;
 
 {/* ================= MAIN ================= */}
       <main>
-        {NEW_YEAR_OFFER_ENABLED && (
-          <section className="anvi-ny-banner" aria-label="New Year 2027 special offer">
-            <div className="anvi-ny-copy">
-              <span className="anvi-ny-kicker">NEW YEAR SPECIAL 2027</span>
-              <strong>Buy 2 kg Cake &amp; Get a Mawa Cake FREE!</strong>
-              <small>Worth ₹600 • On cake orders of 2 kg or more • One gift per order</small>
-            </div>
-            <button type="button" className="anvi-ny-btn" onClick={() => { setNewYearOfferOpen(false); scrollToSection("cakes"); }}>Shop Cakes</button>
-          </section>
-        )}
-
-        {NEW_YEAR_OFFER_ENABLED && newYearOfferOpen && (
-          <aside className="anvi-ny-popup" aria-label="New Year special offer">
-            <button type="button" className="anvi-ny-close" aria-label="Close offer" onClick={() => setNewYearOfferOpen(false)}>×</button>
-            <span className="anvi-ny-kicker">HAPPY NEW YEAR 2027</span>
-            <h2>Buy 2 kg Cake<br /><span>Get Mawa Cake FREE</span></h2>
-            <p>Enjoy a free Mawa Cake worth ₹600 on a cake order of 2 kg or more. One gift per order.</p>
-            <button type="button" className="anvi-ny-btn" onClick={() => { setNewYearOfferOpen(false); scrollToSection("cakes"); }}>Explore Cakes</button>
-          </aside>
-        )}
-
         {/* ================= HERO ================= */}
 
         <section
@@ -1039,650 +1032,61 @@ Anvi Bakers`;
           </div>
         </section>
 
-        {/* ================= CATEGORY BAR ================= */}
+        
+        {/* ANVI_CATALOGUE_2027: dedicated offer and unified product collection */}
+        {NEW_YEAR_OFFER_ENABLED && (
+          <section id="offers" className="anvi-offers-section" aria-labelledby="anvi-offers-heading">
+            <h2 id="anvi-offers-heading" className="anvi-collection-title">Special Offers</h2>
+            <div className="anvi-offer-poster">
+              <div className="anvi-poster-content">
+                <span className="anvi-poster-year">ANVI BAKERS · NEW YEAR 2027</span>
+                <h3>Buy 2 kg Cake.<span>Get Mawa Cake FREE!</span></h3>
+                <strong className="anvi-poster-worth">Complimentary Mawa Cake worth ₹600</strong>
+                <p className="anvi-poster-terms">On cake orders of 2 kg or more. One free Mawa Cake per order.</p>
+                <button className="anvi-poster-cta" type="button" onClick={() => scrollToSection("cakes")}>Shop Cakes →</button>
+              </div>
+              <div className="anvi-poster-photo">
+                <img src={chocolateTruffle} alt="Anvi Bakers celebration cake" loading="lazy" />
+                <div className="anvi-poster-gift"><span>GIFT</span><strong>FREE</strong><span>₹600 VALUE</span></div>
+              </div>
+            </div>
+          </section>
+        )}
 
-        <section className="category-bar">
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection("cakes")
-            }
-          >
-            Cakes
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection("pastries")
-            }
-          >
-            Pastries
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection(
-                "cream-rolls"
-              )
-            }
-          >
-            Cream Rolls
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection("patties")
-            }
-          >
-            Patties
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection("muffins")
-            }
-          >
-            Muffins
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection("cookies")
-            }
-          >
-            Cookies
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection(
-                "cold-drinks"
-              )
-            }
-          >
-            Cold Drinks
-          </button>
-
-          <button
-            type="button"
-            onClick={() =>
-              scrollToSection("contact")
-            }
-          >
-            Order
-          </button>
-
-        </section>
-
-        {/* ================= CAKES ================= */}
-
-        <section
-          id="cakes"
-          className="products-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              OUR CAKES
-            </p>
-
-            <h2>
-              Cakes For Every{" "}
-              <span>
-                Celebration
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Choose your favourite cake
-              and order it by weight.
-            </p>
-
+        <section id="catalogue" className="anvi-catalogue" aria-labelledby="anvi-catalogue-heading">
+          {catalogueGroups.map((group) => <span key={group.id} id={group.id} className="anvi-catalog-anchor" aria-hidden="true" />)}
+          <h2 id="anvi-catalogue-heading" className="anvi-collection-title">Explore Our Menu</h2>
+          <div className="anvi-category-filters" role="group" aria-label="Product categories">
+            <button type="button" className="anvi-filter" aria-pressed={activeCollection === "all"} onClick={() => chooseCollection("all")}>All Products</button>
+            {catalogueGroups.map((group) => (
+              <button key={group.id} type="button" className="anvi-filter" aria-pressed={activeCollection === group.id} onClick={() => chooseCollection(group.id)}>
+                {group.label}
+              </button>
+            ))}
           </div>
-
-          <div className="product-grid">
-
-            {cakes.map(
-              (cake, index) => (
-                <div
-                  className="product-card"
-                  key={cake.name}
-                >
-                  <ProductImage
-                    item={cake}
-                    index={index}
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {cake.category}
-                    </small>
-
-                    <h3>
-                      {cake.name}
-                    </h3>
-
-                    <p className="price-info">
-                      Starting from{" "}
-                      <strong>
-                        {formatPrice(
-                          cake.pricePerKg /
-                            2
-                        )}
-                      </strong>{" "}
-                      / 500g
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          cake
-                        )
-                      }
-                    >
-                      Order Cake
-                    </button>
-
-                  </div>
+          <p className="anvi-product-count" role="status">{visibleCatalogue.length} {visibleCatalogue.length === 1 ? "product" : "products"} found</p>
+          <div className="anvi-collection-grid">
+            {visibleCatalogue.map(({ item, group }) => (
+              <article className="anvi-item-card" key={item.name}>
+                <div className="anvi-item-photo">
+                  {!imageErrors[item.name] ? (
+                    <img src={item.image} alt={item.name} loading="lazy" decoding="async" onError={() => handleImageError(item.name)} />
+                  ) : (
+                    <div className="anvi-item-image-placeholder">{item.name}</div>
+                  )}
+                  <button type="button" className="anvi-item-quick" aria-label={"Choose " + item.name} onClick={() => selectProduct(item)}>+</button>
                 </div>
-              )
-            )}
-
-          </div>
-        </section>
-
-        {/* ================= PASTRIES ================= */}
-
-        <section
-          id="pastries"
-          className="products-section alternate-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              FRESH PASTRIES
-            </p>
-
-            <h2>
-              Delicious{" "}
-              <span>
-                Pastries
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Perfect for a quick sweet
-              treat.
-            </p>
-
-          </div>
-
-          <div className="product-grid">
-
-            {pastries.map(
-              (item, index) => (
-                <div
-                  className="product-card"
-                  key={item.name}
-                >
-                  <ProductImage
-                    item={item}
-                    index={
-                      index + 100
-                    }
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {item.category}
-                    </small>
-
-                    <h3>
-                      {item.name}
-                    </h3>
-
-                    <p className="price-info">
-                      <strong>
-                        {formatPrice(
-                          item.price
-                        )}
-                      </strong>{" "}
-                      / piece
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          item
-                        )
-                      }
-                    >
-                      Order Pastry
-                    </button>
-
-                  </div>
+                <div className="anvi-item-body">
+                  <p className="anvi-item-category">{item.category}</p>
+                  <h3 className="anvi-item-name">{item.name}</h3>
+                  <p className="anvi-item-price">
+                    <strong>{formatPrice(item.pricePerKg ? item.pricePerKg / 2 : item.price)}</strong>
+                    <span>/ {group.unit}</span>
+                  </p>
+                  <button type="button" className="anvi-item-options" onClick={() => selectProduct(item)}>View options <span aria-hidden="true">→</span></button>
                 </div>
-              )
-            )}
-
-          </div>
-        </section>
-
-        {/* ================= CREAM ROLLS ================= */}
-
-        <section
-          id="cream-rolls"
-          className="products-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              FRESH CREAM ROLLS
-            </p>
-
-            <h2>
-              Creamy{" "}
-              <span>
-                Cream Rolls
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Soft, creamy and freshly
-              prepared cream rolls in
-              delicious flavours.
-            </p>
-
-          </div>
-
-          <div className="product-grid">
-
-            {creamRolls.map(
-              (item, index) => (
-                <div
-                  className="product-card"
-                  key={item.name}
-                >
-                  <ProductImage
-                    item={item}
-                    index={
-                      index + 300
-                    }
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {item.category}
-                    </small>
-
-                    <h3>
-                      {item.name}
-                    </h3>
-
-                    <p className="price-info">
-                      <strong>
-                        {formatPrice(
-                          item.price
-                        )}
-                      </strong>{" "}
-                      / piece
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          item
-                        )
-                      }
-                    >
-                      Order Cream Roll
-                    </button>
-
-                  </div>
-                </div>
-              )
-            )}
-
-          </div>
-        </section>
-
-        {/* ================= COOKIES ================= */}
-
-        <section
-          id="cookies"
-          className="products-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              FRESHLY BAKED
-            </p>
-
-            <h2>
-              Crunchy &{" "}
-              <span>
-                Delicious Cookies
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Perfectly baked cookies
-              made with premium
-              ingredients.
-            </p>
-
-          </div>
-
-          <div className="product-grid">
-
-            {cookies.map(
-              (item, index) => (
-                <div
-                  className="product-card"
-                  key={item.name}
-                >
-                  <ProductImage
-                    item={item}
-                    index={
-                      index + 200
-                    }
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {item.category}
-                    </small>
-
-                    <h3>
-                      {item.name}
-                    </h3>
-
-                    <p className="price-info">
-                      <strong>
-                        {formatPrice(
-                          item.price
-                        )}
-                      </strong>{" "}
-                      / 250g
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          item
-                        )
-                      }
-                    >
-                      Order Cookies
-                    </button>
-
-                  </div>
-                </div>
-              )
-            )}
-
-          </div>
-        </section>
-
-        {/* ================= PATTIES ================= */}
-
-        <section
-          id="patties"
-          className="products-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              FRESHLY BAKED
-            </p>
-
-            <h2>
-              Tasty{" "}
-              <span>
-                Patties
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Freshly baked savoury
-              patties for every
-              craving.
-            </p>
-
-          </div>
-
-          <div className="product-grid">
-
-            {patties.map(
-              (item, index) => (
-                <div
-                  className="product-card"
-                  key={item.name}
-                >
-                  <ProductImage
-                    item={item}
-                    index={
-                      index + 400
-                    }
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {item.category}
-                    </small>
-
-                    <h3>
-                      {item.name}
-                    </h3>
-
-                    <p className="price-info">
-                      <strong>
-                        {formatPrice(
-                          item.price
-                        )}
-                      </strong>{" "}
-                      / piece
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          item
-                        )
-                      }
-                    >
-                      Order Patties
-                    </button>
-
-                  </div>
-                </div>
-              )
-            )}
-
-          </div>
-        </section>
-
-        {/* ================= MUFFINS ================= */}
-
-        <section
-          id="muffins"
-          className="products-section alternate-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              FRESH MUFFINS
-            </p>
-
-            <h2>
-              Soft &{" "}
-              <span>
-                Delicious Muffins
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Freshly baked muffins
-              made for a perfect
-              sweet bite.
-            </p>
-
-          </div>
-
-          <div className="product-grid">
-
-            {muffins.map(
-              (item, index) => (
-                <div
-                  className="product-card"
-                  key={item.name}
-                >
-                  <ProductImage
-                    item={item}
-                    index={
-                      index + 500
-                    }
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {item.category}
-                    </small>
-
-                    <h3>
-                      {item.name}
-                    </h3>
-
-                    <p className="price-info">
-                      <strong>
-                        {formatPrice(
-                          item.price
-                        )}
-                      </strong>{" "}
-                      / piece
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          item
-                        )
-                      }
-                    >
-                      Order Muffin
-                    </button>
-
-                  </div>
-                </div>
-              )
-            )}
-
-          </div>
-        </section>
-
-        {/* ================= COLD DRINKS ================= */}
-
-        <section
-          id="cold-drinks"
-          className="products-section"
-        >
-          <div className="section-heading">
-
-            <p className="section-tag">
-              CHILLED DRINKS
-            </p>
-
-            <h2>
-              Refreshing{" "}
-              <span>
-                Cold Drinks
-              </span>
-            </h2>
-
-            <p className="section-description">
-              Perfectly chilled drinks
-              to enjoy with your
-              favourite treats.
-            </p>
-
-          </div>
-
-          <div className="product-grid">
-
-            {coldDrinks.map(
-              (item, index) => (
-                <div
-                  className="product-card"
-                  key={item.name}
-                >
-                  <ProductImage
-                    item={item}
-                    index={
-                      index + 600
-                    }
-                  />
-
-                  <div className="product-info">
-
-                    <small>
-                      {item.category}
-                    </small>
-
-                    <h3>
-                      {item.name}
-                    </h3>
-
-                    <p className="price-info">
-                      <strong>
-                        {formatPrice(
-                          item.price
-                        )}
-                      </strong>{" "}
-                      / 2 Litre
-                    </p>
-
-                    <button
-                      type="button"
-                      className="product-order"
-                      onClick={() =>
-                        selectProduct(
-                          item
-                        )
-                      }
-                    >
-                      Order Drink
-                    </button>
-
-                  </div>
-                </div>
-              )
-            )}
-
+              </article>
+            ))}
           </div>
         </section>
 
@@ -2509,19 +1913,19 @@ Anvi Bakers`;
               Home
             </a>
 
-            <a href="#cakes">
+            <a href="#cakes" onClick={(event) => { event.preventDefault(); scrollToSection("cakes"); }}>
               Cakes
             </a>
 
-            <a href="#pastries">
+            <a href="#pastries" onClick={(event) => { event.preventDefault(); scrollToSection("pastries"); }}>
               Pastries
             </a>
 
-            <a href="#cream-rolls">
+            <a href="#cream-rolls" onClick={(event) => { event.preventDefault(); scrollToSection("cream-rolls"); }}>
               Cream Rolls
             </a>
 
-            <a href="#cookies">
+            <a href="#cookies" onClick={(event) => { event.preventDefault(); scrollToSection("cookies"); }}>
               Cookies
             </a>
 
@@ -2537,27 +1941,27 @@ Anvi Bakers`;
               Categories
             </h4>
 
-            <a href="#cakes">
+            <a href="#cakes" onClick={(event) => { event.preventDefault(); scrollToSection("cakes"); }}>
               Birthday Cakes
             </a>
 
-            <a href="#cakes">
+            <a href="#cakes" onClick={(event) => { event.preventDefault(); scrollToSection("cakes"); }}>
               Chocolate Cakes
             </a>
 
-            <a href="#cakes">
+            <a href="#cakes" onClick={(event) => { event.preventDefault(); scrollToSection("cakes"); }}>
               Premium Cakes
             </a>
 
-            <a href="#pastries">
+            <a href="#pastries" onClick={(event) => { event.preventDefault(); scrollToSection("pastries"); }}>
               Fresh Pastries
             </a>
 
-            <a href="#cream-rolls">
+            <a href="#cream-rolls" onClick={(event) => { event.preventDefault(); scrollToSection("cream-rolls"); }}>
               Cream Rolls
             </a>
 
-            <a href="#cookies">
+            <a href="#cookies" onClick={(event) => { event.preventDefault(); scrollToSection("cookies"); }}>
               Fresh Cookies
             </a>
 
