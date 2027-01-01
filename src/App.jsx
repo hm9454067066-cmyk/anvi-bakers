@@ -66,6 +66,64 @@ const readAnviCollection = () => {
 function App() {
   const [activeCollection, setActiveCollection] = useState(readAnviCollection);
 
+  /* ANVI_FULL_MOTION_2027: progressive enhancement, no animation dependencies. */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const nodes = document.querySelectorAll([
+      ".anvi-offers-section > .anvi-collection-title", ".anvi-offer-poster",
+      ".anvi-catalogue > .anvi-collection-title", ".anvi-category-filters", ".anvi-product-count",
+      ".anvi-item-card", ".confectionery-note .section-heading",
+      ".about-image", ".about-content", ".contact-heading", ".contact-info", ".order-form",
+      ".footer-brand", ".footer-column", ".footer-bottom"
+    ].join(","));
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({target,isIntersecting}) => {
+        if (!isIntersecting) return;
+        if (!target.classList.contains("anvi-motion-enter")) {
+          target.classList.add("anvi-motion-enter");
+        }
+        observer.unobserve(target);
+      });
+    }, { threshold: 0.06, rootMargin: "0px 0px -12px 0px" });
+    let cardIndex = 0;
+    nodes.forEach((node) => {
+      if (node.classList.contains("anvi-item-card")) {
+        node.style.setProperty("--anvi-motion-delay", (cardIndex++ % 4) * 45 + "ms");
+      }
+      if (!node.classList.contains("anvi-motion-enter")) observer.observe(node);
+    });
+    return () => observer.disconnect();
+  }, [activeCollection]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bar = document.getElementById("anvi-reading-progress");
+    if (!bar) return;
+    let frame = null;
+    const update = () => {
+      frame = null;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + ratio + ")";
+    };
+    const queue = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    const resize = "ResizeObserver" in window ? new ResizeObserver(queue) : null;
+    if (resize) resize.observe(document.body);
+    queue();
+    return () => {
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      resize?.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+
   useEffect(() => {
     const onHash = () => {
       const id = window.location.hash.slice(1);
@@ -774,6 +832,7 @@ Anvi Bakers`;
 
   return (
     <div className="app">
+      <div id="anvi-reading-progress" className="anvi-reading-progress" aria-hidden="true" />
 
     {/* ================= HEADER ================= */}
 
@@ -1065,7 +1124,7 @@ Anvi Bakers`;
             ))}
           </div>
           <p className="anvi-product-count" role="status">{visibleCatalogue.length} {visibleCatalogue.length === 1 ? "product" : "products"} found</p>
-          <div className="anvi-collection-grid">
+          <div className="anvi-collection-grid" key={activeCollection}>
             {visibleCatalogue.map(({ item, group }) => (
               <article className="anvi-item-card" key={item.name}>
                 <div className="anvi-item-photo">
