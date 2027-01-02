@@ -15,12 +15,12 @@ export const BUSINESS = {
   "customisation": "Cake messages, designs, flavours and other custom requirements can be requested. Exact custom designs, prices and lead times require bakery confirmation.",
   "payment": "Payment arrangements and final delivery charges are confirmed with Anvi Bakers. This website sends a WhatsApp order request, not a confirmed payment.",
   "offer": {
-    "enabled": true,
+    "enabled": false,
     "minimumKg": 2,
     "gift": "Mawa Cake",
     "value": 600,
     "quantity": 1,
-    "text": "Buy 2 kg or more of cake and get one Mawa Cake free per order. Bakery confirms availability."
+    "text": "No active promotional offer."
   },
   "weights": [
     0.5,

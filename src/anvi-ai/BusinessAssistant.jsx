@@ -6,7 +6,7 @@ const WELCOME = "Hey! 👋 I'm Anvi AI, your personal cake assistant. Looking fo
 const initial = business => [{role:"assistant",text: business.assistantName==="Anvi AI"?WELCOME:"Hey! I'm "+business.assistantName+", your personal business assistant.",source:"welcome",ids:[]}];
 const emptyDraft = () => ({productId:"",custom:false,weight:"1",quantity:"1",name:"",phone:"",house:"",street:"",city:"",pincode:"",landmark:"",date:todayIndia(),deliveryTime:"",requirements:""});
 const examples = [
- "Birthday cake under ₹500", "Show me the New Year offer", "I want a custom cake", "Delivery details"
+ "Birthday cake under ₹500", "Show me cake flavours", "I want a custom cake", "Delivery details"
 ];
 const ENDPOINT = import.meta.env.VITE_ANVI_AI_URL || "/api/anvi-ai/chat";
 const SpeechRecognition = typeof window!=="undefined"&&(window.SpeechRecognition||window.webkitSpeechRecognition);
