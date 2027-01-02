@@ -1727,6 +1727,15 @@ Anvi Bakers`;
           <p>
             Freshly Baked With Love
           </p>
+    <p className="prudotech-credit">
+      Developed by{" "}
+      <a href="https://www.prudotech.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         style={{color: "inherit", textDecoration: "none", fontWeight: 600}}>
+        PRUDOTECH
+      </a>
+    </p>
 
         </div>
 
